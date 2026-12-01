@@ -1,0 +1,82 @@
+# HTTPWall End User License Agreement
+
+HTTPWall is a free script: free of charge (freeware), not open source. This agreement covers the HTTPWall
+binaries, packages and container images ("the Script"). The parts published under the MIT license are
+covered by their own license file, not by this agreement. Those parts are the plugin SDK, the API definitions, the
+examples, and the web server integration sources.
+
+## 1. What you may do
+
+- Install and run the Script on any number of your own servers or on servers you run for others. This includes
+  commercial use: protecting your own sites and your customers' sites, or hosting.
+- Copy and redistribute the unmodified binaries, packages and images, free of charge, together with this agreement
+  and the NOTICE file: for example in a Linux distribution, a package mirror, a container registry or a hosting
+  provider's image. Every recipient receives them under this agreement.
+- Extend the Script through its extension points: configuration, Lua scripts, WASM plugins, external decision
+  services, templates, themes and locales. Your extensions belong to you.
+
+## 2. What you may not do
+
+- Sell, rent or sublicense the Script itself, or charge for the Script as such. You may charge for your own
+  services that use it, and a distribution or mirror may charge for its media or service, not for the Script.
+- Redistribute modified binaries, packages or images.
+- Modify the binaries, or decompile, disassemble or reverse engineer them, beyond what applicable law allows despite
+  this limit.
+- Remove or change the copyright, license and third-party notices.
+- Use the Script to break the law or other people's rights.
+
+## 3. Third-party software and data
+
+The Script includes third-party components under their own licenses. They are listed in the `NOTICE` file that
+comes with every package and image. Some data sources the Script can download (geolocation, reputation and crawler
+lists) have their own terms. The Script shows the source of each one, and you follow the terms of the sources you
+enable.
+
+## 4. What the Script sends, and how to turn it off
+
+The Script runs on your servers, and what it sees of your visitors stays there, except for the connections below.
+Each one is listed with its setting in the outgoing connections page of the documentation, and `httpwall doctor`
+shows which are on.
+
+On by default, to HTTPWall's own services:
+
+- **Attack reports** to HTTPWall Reputation, for clear attacks only: the attacking address (an IPv6 address as its
+  /64), the attack category, the time, the rule ids, counts and a fingerprint hash, signed with your node's key.
+  Before its first report the node enrolls its public key. Reports never contain request bodies, cookies, query
+  strings, header values, URLs or site names. Private, reserved and documentation addresses, your never-ban list,
+  CDN and known-good ranges and verified crawlers are never reported. Turn reports off with
+  `reputation.report = "off"`.
+- **Downloads** of the reputation feed, the rule feed and update notices. They send no data about your traffic, but
+  our servers see the address of your node and the version it runs, as with any download. Turn them off with
+  `rules.feed = false`, `updates.notices = false`, and a `data.reputation.chain` without `httpwall_reputation`.
+
+Off unless you turn them on: usage counts (a random install id, the version, the operating system and the
+architecture, once a day), site ids in attack reports, trusted group feeds and online address lookups.
+
+Data lists from other publishers (geolocation, networks, crawler ranges and similar) are downloaded from those
+publishers directly, never through us, and they see your node's address and HTTPWall version. You can turn each
+source off.
+
+`data.offline = true` stops every connection to the internet at once, ours and other publishers'.
+
+## 5. No warranty
+
+The Script is provided "as is", without warranty of any kind, express or implied. This includes, without
+limitation, warranties of merchantability, fitness for a particular purpose and non-infringement. You use it at your
+own risk. Protection against attacks is never complete.
+
+## 6. Limitation of liability
+
+To the extent the law allows, the authors are not liable for any damages arising from the use or inability to use the
+Script. This covers direct, indirect, incidental, special and consequential damages, among them lost profits, lost
+data and downtime, even if the authors were told of the possibility.
+
+## 7. Termination
+
+This agreement ends automatically if you break it. When it ends, you stop using the Script and delete your copies.
+Sections 5 and 6 remain in force.
+
+## 8. Changes
+
+New versions of the Script may come with a new version of this agreement. The version that comes with a release
+applies to that release.
