@@ -8,7 +8,7 @@ eselect repository add httpwall git https://github.com/httpwall/gentoo-overlay.g
 emaint sync -r httpwall
 mkdir -p /etc/portage/package.license /etc/portage/package.accept_keywords
 echo 'net-misc/httpwall-bin HTTPWall-Freeware' > /etc/portage/package.license/httpwall
-echo 'net-misc/httpwall-bin ~amd64' > /etc/portage/package.accept_keywords/httpwall
+echo 'net-misc/httpwall-bin ~amd64 ~arm64' > /etc/portage/package.accept_keywords/httpwall
 emerge net-misc/httpwall-bin
 ```
 
